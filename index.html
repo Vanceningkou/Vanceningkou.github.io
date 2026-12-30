@@ -1,11 +1,480 @@
-!DOCTYPE html
-html
-head
-  meta charset=UTF-8
-  titlePCB 制程能力title
-head
-body
-  h1PCB 制程能力展示h1
-  p层数：1-16 层  最小线宽：33 mil  表面处理：ENIGOSPp
-body
-html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PCB 制程能力 | 高多层 / HDI / 快板制造</title>
+  <meta name="description" content="专业 PCB 制造能力展示：1-32层、HDI、高精密线宽线距、盲埋孔、阻抗控制、ENIG/OSP 表面处理。">
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-card: #111827;
+      --bg-soft: #1a2335;
+      --line: #263247;
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --accent: #22c55e;
+      --accent-soft: rgba(34, 197, 94, 0.12);
+      --amber: #f59e0b;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* 顶部导航 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 17, 32, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .logo {
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    nav.links {
+      display: flex;
+      gap: 24px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    nav.links a:hover { color: var(--accent); }
+
+    /* Hero */
+    .hero {
+      padding: 96px 0 72px;
+      background:
+        radial-gradient(800px 300px at 80% 0%, rgba(34, 197, 94, 0.12), transparent 60%),
+        radial-gradient(600px 240px at 10% 30%, rgba(56, 189, 248, 0.08), transparent 60%);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      line-height: 1.15;
+      letter-spacing: -0.5px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span { color: var(--accent); }
+
+    .hero p {
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 17px;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 48px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #052e16;
+    }
+
+    .btn-primary:hover { background: #4ade80; }
+
+    .btn-ghost {
+      border: 1px solid var(--line);
+      color: var(--text);
+    }
+
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .stat {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 26px;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+
+    .stat span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* 通用区块 */
+    section {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      margin-bottom: 36px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(24px, 3.2vw, 34px);
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      max-width: 640px;
+    }
+
+    /* 表格 */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--bg-card);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      font-size: 14px;
+    }
+
+    thead th {
+      text-align: left;
+      padding: 14px 18px;
+      background: var(--bg-soft);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.4px;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+
+    tbody tr:hover { background: rgba(255, 255, 255, 0.02); }
+
+    td:first-child { font-weight: 600; color: var(--text); }
+
+    .std { color: var(--muted); }
+    .high { color: var(--accent); font-weight: 600; }
+
+    /* 亮点卡片 */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: 0.2s;
+    }
+
+    .card:hover { border-color: rgba(34, 197, 94, 0.5); transform: translateY(-2px); }
+
+    .card h3 {
+      font-size: 16px;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .card p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* 联系 */
+    .contact-box {
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.12), rgba(17, 24, 39, 0.9));
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      border-radius: var(--radius);
+      padding: 40px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .contact-box h2 { font-size: 26px; margin-bottom: 8px; }
+
+    .contact-box p { color: var(--muted); font-size: 15px; }
+
+    footer {
+      padding: 28px 0;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    @media (max-width: 760px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      nav.links { display: none; }
+      .hero { padding: 64px 0 48px; }
+      .contact-box { padding: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="wrap nav">
+      <div class="logo">
+        <span class="logo-dot"></span>
+        PCB CAPABILITY
+      </div>
+      <nav class="links">
+        <a href="#capability">制程能力</a>
+        <a href="#highlights">工艺亮点</a>
+        <a href="#contact">联系我们</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap">
+        <span class="hero-tag">High-Multilayer · HDI · Quick-Turn</span>
+        <h1>精密 <span>PCB 制程能力</span><br>从样品到量产</h1>
+        <p>
+          专注高多层、HDI 与精密线路板制造。支持 1–32 层、盲埋孔、阻抗控制、厚铜与多种表面处理，
+          为全球客户提供稳定的工程支持与快速交付。
+        </p>
+        <div class="hero-actions">
+          <a href="#capability" class="btn btn-primary">查看制程参数</a>
+          <a href="#contact" class="btn btn-ghost">获取报价 / 咨询</a>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <strong>1–32 层</strong>
+            <span>层数能力</span>
+          </div>
+          <div class="stat">
+            <strong>3/3 mil</strong>
+            <span>最小线宽/线距</span>
+          </div>
+          <div class="stat">
+            <strong>0.089 mm</strong>
+            <span>最小盲孔</span>
+          </div>
+          <div class="stat">
+            <strong>±7%</strong>
+            <span>阻抗公差</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 制程能力表 -->
+    <section id="capability">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>核心制程能力</h2>
+          <p>以下为常规量产规格与高阶/样品极限能力对比，具体以工程评估为准。</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>制程维度</th>
+                <th>标准量产规格</th>
+                <th>高阶 / 样品极限能力</th>
+                <th>检验标准 / 备注</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>层数</td>
+                <td class="std">1–16 层</td>
+                <td class="high">最高 32 层</td>
+                <td>IPC-6012</td>
+              </tr>
+              <tr>
+                <td>最小线宽 / 线距</td>
+                <td class="std">4/4 mil</td>
+                <td class="high">3/3 mil（0.075 mm）</td>
+                <td>AOI 全检</td>
+              </tr>
+              <tr>
+                <td>最小机械孔径</td>
+                <td class="std">0.20 mm</td>
+                <td class="high">0.15 mm</td>
+                <td>飞针测试</td>
+              </tr>
+              <tr>
+                <td>成品铜厚</td>
+                <td class="std">1–2 oz</td>
+                <td class="high">1–4 oz</td>
+                <td>RoHS</td>
+              </tr>
+              <tr>
+                <td>板厚范围</td>
+                <td class="std">0.6–2.0 mm</td>
+                <td class="high">0.4–6.0 mm</td>
+                <td>按叠层设计</td>
+              </tr>
+              <tr>
+                <td>表面处理</td>
+                <td class="std">HASL / OSP</td>
+                <td class="high">ENIG / 沉银 / 沉锡 / 金手指</td>
+                <td>按客户要求</td>
+              </tr>
+              <tr>
+                <td>阻抗控制</td>
+                <td class="std">±10%</td>
+                <td class="high">±7%</td>
+                <td>TDR 测试</td>
+              </tr>
+              <tr>
+                <td>HDI 盲埋孔</td>
+                <td class="std">1 阶 HDI</td>
+                <td class="high">4+N+4 任意层互联</td>
+                <td>激光钻孔</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 工艺亮点 -->
+    <section id="highlights">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>工艺与品控亮点</h2>
+          <p>从工程评审到成品出货，关键节点全流程可追溯。</p>
+        </div>
+
+        <div class="cards">
+          <div class="card">
+            <h3>高多层压合</h3>
+            <p>支持最高 32 层混压结构，严格管控层间对准度与介质厚度均匀性。</p>
+          </div>
+          <div class="card">
+            <h3>HDI 任意层互联</h3>
+            <p>激光盲孔最小 0.089 mm，支持 4+N+4 高密度互连与叠孔/错孔工艺。</p>
+          </div>
+          <div class="card">
+            <h3>精密阻抗控制</h3>
+            <p>阻抗公差可做到 ±7%，配合 TDR 测试与叠层仿真，保障高速信号完整性。</p>
+          </div>
+          <div class="card">
+            <h3>全流程检测</h3>
+            <p>AOI、飞针测试、X-Ray 层偏检测、离子污染测试，覆盖关键质量节点。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 联系 -->
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact-box">
+          <div>
+            <h2>有 Gerber / 叠层需求？</h2>
+            <p>发来工程文件或制程要求，我们会在 24 小时内给出评估与报价。</p>
+          </div>
+          <div class="hero-actions" style="margin-bottom:0;">
+            <a href="mailto:sales@example.com" class="btn btn-primary">发送邮件咨询</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      © 2026 PCB Capability. 纯展示站点 · 参数以实际工程评估为准。
+    </div>
+  </footer>
+
+</body>
+</html>
