@@ -1,0 +1,11 @@
+!DOCTYPE html
+html
+head
+  meta charset=UTF-8
+  titlePCB 制程能力title
+head
+body
+  h1PCB 制程能力展示h1
+  p层数：1-16 层  最小线宽：33 mil  表面处理：ENIGOSPp
+body
+html
