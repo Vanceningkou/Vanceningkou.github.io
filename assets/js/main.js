@@ -1,20 +1,20 @@
-/* Kafyer PCB — language switch, mobile nav and RFQ mailto helper */
+/* Kafyer: language switch, mobile navigation and RFQ mailto helper. */
 (function () {
   var dict = window.KAFYER_I18N || { zh: {}, en: {} };
   var titles = {
     zh: {
-      "index.html": "Kafyer PCB | 高频 PCB 制造 · 工业设备 / 交通雷达 / 汽车电子",
-      "capabilities.html": "制程范围详解 | Kafyer PCB 高频制造",
-      "applications.html": "应用场景：工业设备 / 交通雷达 / 汽车电子 | Kafyer PCB",
-      "knowledge.html": "高频 PCB 技术科普 | Kafyer PCB",
-      "rfq.html": "获取报价 | Kafyer PCB"
+      "index.html": "Kafyer | PCB · PCBA · 覆铜板一站式采购代理",
+      "capabilities.html": "业务与制程能力 | Kafyer PCB · PCBA · 覆铜板采购代理",
+      "applications.html": "应用场景 | Kafyer PCB · PCBA · 覆铜板采购代理",
+      "knowledge.html": "PCB / PCBA / 覆铜板技术科普 | Kafyer",
+      "rfq.html": "获取报价 | Kafyer PCB · PCBA · 覆铜板采购代理"
     },
     en: {
-      "index.html": "Kafyer PCB | High-Frequency PCB for Industrial, Radar & Automotive",
-      "capabilities.html": "Manufacturing Capabilities | Kafyer PCB",
-      "applications.html": "Applications: Industrial, Traffic Radar, Automotive | Kafyer PCB",
-      "knowledge.html": "High-Frequency PCB Knowledge Base | Kafyer PCB",
-      "rfq.html": "Request a Quote | Kafyer PCB"
+      "index.html": "Kafyer | Independent PCB, PCBA & Laminate Sourcing Agent",
+      "capabilities.html": "Business & Capabilities | Kafyer PCB · PCBA · CCL",
+      "applications.html": "Applications | Kafyer PCB · PCBA · CCL",
+      "knowledge.html": "PCB / PCBA / CCL Technical Knowledge | Kafyer",
+      "rfq.html": "Request a Quote | Kafyer PCB · PCBA · CCL"
     }
   };
 
@@ -39,8 +39,8 @@
     var meta = document.querySelector('meta[name="description"]');
     if (meta) {
       meta.setAttribute("content", lang === "en"
-        ? "High-frequency PCB manufacturing: 1–32 layers, ±7% impedance, 3/3 mil trace, 0.089 mm laser blind via, HDI and TDR inspection for industrial equipment, traffic radar and automotive electronics."
-        : "高频 PCB 制造：1–32 层、±7% 阻抗、3/3 mil 线宽、0.089 mm 激光盲孔与 HDI，服务工业设备、交通雷达与汽车电子。");
+        ? "Kafyer is an independent sourcing agent for PCB, PCBA and copper-clad laminates: multilayer, HDI, aluminum PCB, RF/high-frequency boards, turnkey assembly and CCL brands."
+        : "Kafyer 是独立的 PCB / PCBA / 覆铜板采购代理，提供多层板、HDI、铝基板、射频高频板、PCBA 一站式与 CCL 品牌供应。");
     }
     var btns = document.querySelectorAll(".lang-switch button");
     for (var j = 0; j < btns.length; j++) {
@@ -78,35 +78,52 @@
     }
   }
 
+  var typeInput = document.getElementById("rfq-type");
+  var typeTabs = document.querySelectorAll(".type-tabs button");
+  for (var t = 0; t < typeTabs.length; t++) {
+    typeTabs[t].addEventListener("click", function () {
+      if (typeInput) typeInput.value = this.getAttribute("data-type");
+      for (var i = 0; i < typeTabs.length; i++) typeTabs[i].classList.remove("active");
+      this.classList.add("active");
+    });
+  }
+
   var form = document.getElementById("rfq-form");
   if (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var f = new FormData(form);
       var en = document.documentElement.lang === "en";
+      var type = f.get("type") || "PCB";
       var lines = en ? [
-        "PCB RFQ Request", "",
+        "Kafyer RFQ - " + type, "",
         "Name / Company: " + (f.get("name") || ""),
         "Reply email: " + (f.get("email") || ""),
-        "Layer count: " + (f.get("layers") || ""),
-        "Quantity (pcs): " + (f.get("qty") || ""),
-        "Surface finish: " + (f.get("finish") || ""),
-        "Impedance: " + (f.get("impedance") || ""),
-        "Board size / frequency / material / notes: " + (f.get("notes") || ""),
-        "", "Gerber and drill files will be attached."
+        "Business line: " + type,
+        "Layer count / specification: " + (f.get("layers") || ""),
+        "Quantity / area: " + (f.get("qty") || ""),
+        "Material brand / grade: " + (f.get("material") || ""),
+        "Surface finish / copper: " + (f.get("finish") || ""),
+        "Impedance / frequency: " + (f.get("impedance") || ""),
+        "Target date: " + (f.get("date") || ""),
+        "Project notes: " + (f.get("notes") || ""),
+        "", "Gerber / BOM / laminate specification files will be sent separately."
       ] : [
-        "高频 PCB 询价", "",
+        "Kafyer 询价 - " + type, "",
         "姓名 / 公司：" + (f.get("name") || ""),
         "回复邮箱：" + (f.get("email") || ""),
-        "层数：" + (f.get("layers") || ""),
-        "数量（pcs）：" + (f.get("qty") || ""),
-        "表面处理：" + (f.get("finish") || ""),
-        "阻抗要求：" + (f.get("impedance") || ""),
-        "板尺寸 / 频段 / 材料 / 其他要求：" + (f.get("notes") || ""),
-        "", "Gerber 与钻孔文件将随邮件附上。"
+        "业务类型：" + type,
+        "层数 / 规格：" + (f.get("layers") || ""),
+        "数量 / 面积：" + (f.get("qty") || ""),
+        "材料品牌 / 型号：" + (f.get("material") || ""),
+        "表面处理 / 铜厚：" + (f.get("finish") || ""),
+        "阻抗 / 频段：" + (f.get("impedance") || ""),
+        "目标交期：" + (f.get("date") || ""),
+        "项目说明：" + (f.get("notes") || ""),
+        "", "Gerber / BOM / 覆铜板规格文件将另行发送。"
       ];
-      var subject = en ? "PCB RFQ - " + (f.get("name") || "New inquiry")
-                       : "高频 PCB 询价 - " + (f.get("name") || "新询盘");
+      var subject = en ? "Kafyer RFQ - " + type + " - " + (f.get("name") || "New inquiry")
+                       : "Kafyer 询价 - " + type + " - " + (f.get("name") || "新询盘");
       window.location.href = "mailto:vanceningkou@gmail.com?subject=" +
         encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
     });
