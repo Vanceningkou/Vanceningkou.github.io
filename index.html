@@ -1,480 +1,274 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PCB 制程能力 | 高多层 / HDI / 快板制造</title>
-  <meta name="description" content="专业 PCB 制造能力展示：1-32层、HDI、高精密线宽线距、盲埋孔、阻抗控制、ENIG/OSP 表面处理。">
-  <style>
-    :root {
-      --bg: #0b1120;
-      --bg-card: #111827;
-      --bg-soft: #1a2335;
-      --line: #263247;
-      --text: #e5e7eb;
-      --muted: #94a3b8;
-      --accent: #22c55e;
-      --accent-soft: rgba(34, 197, 94, 0.12);
-      --amber: #f59e0b;
-      --radius: 12px;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    a { color: inherit; text-decoration: none; }
-
-    .wrap {
-      width: 100%;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    /* 顶部导航 */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(11, 17, 32, 0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 64px;
-    }
-
-    .logo {
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      font-size: 18px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .logo-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 2px;
-      background: var(--accent);
-      box-shadow: 0 0 12px var(--accent);
-    }
-
-    nav.links {
-      display: flex;
-      gap: 24px;
-      font-size: 14px;
-      color: var(--muted);
-    }
-
-    nav.links a:hover { color: var(--accent); }
-
-    /* Hero */
-    .hero {
-      padding: 96px 0 72px;
-      background:
-        radial-gradient(800px 300px at 80% 0%, rgba(34, 197, 94, 0.12), transparent 60%),
-        radial-gradient(600px 240px at 10% 30%, rgba(56, 189, 248, 0.08), transparent 60%);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .hero-tag {
-      display: inline-block;
-      font-size: 12px;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid rgba(34, 197, 94, 0.35);
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 20px;
-    }
-
-    .hero h1 {
-      font-size: clamp(32px, 5vw, 52px);
-      line-height: 1.15;
-      letter-spacing: -0.5px;
-      margin-bottom: 20px;
-    }
-
-    .hero h1 span { color: var(--accent); }
-
-    .hero p {
-      max-width: 680px;
-      color: var(--muted);
-      font-size: 17px;
-      margin-bottom: 32px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 48px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px 22px;
-      border-radius: 8px;
-      font-size: 15px;
-      font-weight: 600;
-      transition: 0.2s;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #052e16;
-    }
-
-    .btn-primary:hover { background: #4ade80; }
-
-    .btn-ghost {
-      border: 1px solid var(--line);
-      color: var(--text);
-    }
-
-    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-    }
-
-    .stat {
-      background: var(--bg-card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-    }
-
-    .stat strong {
-      display: block;
-      font-size: 26px;
-      color: var(--accent);
-      line-height: 1.2;
-    }
-
-    .stat span {
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    /* 通用区块 */
-    section {
-      padding: 72px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .section-head {
-      margin-bottom: 36px;
-    }
-
-    .section-head h2 {
-      font-size: clamp(24px, 3.2vw, 34px);
-      margin-bottom: 10px;
-    }
-
-    .section-head p {
-      color: var(--muted);
-      max-width: 640px;
-    }
-
-    /* 表格 */
-    .table-wrap {
-      overflow-x: auto;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--bg-card);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 680px;
-      font-size: 14px;
-    }
-
-    thead th {
-      text-align: left;
-      padding: 14px 18px;
-      background: var(--bg-soft);
-      color: var(--muted);
-      font-weight: 600;
-      font-size: 13px;
-      letter-spacing: 0.4px;
-      border-bottom: 1px solid var(--line);
-      white-space: nowrap;
-    }
-
-    tbody td {
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--line);
-      vertical-align: top;
-    }
-
-    tbody tr:last-child td { border-bottom: none; }
-
-    tbody tr:hover { background: rgba(255, 255, 255, 0.02); }
-
-    td:first-child { font-weight: 600; color: var(--text); }
-
-    .std { color: var(--muted); }
-    .high { color: var(--accent); font-weight: 600; }
-
-    /* 亮点卡片 */
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-    }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 24px;
-      transition: 0.2s;
-    }
-
-    .card:hover { border-color: rgba(34, 197, 94, 0.5); transform: translateY(-2px); }
-
-    .card h3 {
-      font-size: 16px;
-      margin-bottom: 8px;
-      color: var(--text);
-    }
-
-    .card p {
-      font-size: 14px;
-      color: var(--muted);
-    }
-
-    /* 联系 */
-    .contact-box {
-      background: linear-gradient(135deg, rgba(34, 197, 94, 0.12), rgba(17, 24, 39, 0.9));
-      border: 1px solid rgba(34, 197, 94, 0.35);
-      border-radius: var(--radius);
-      padding: 40px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .contact-box h2 { font-size: 26px; margin-bottom: 8px; }
-
-    .contact-box p { color: var(--muted); font-size: 15px; }
-
-    footer {
-      padding: 28px 0;
-      color: var(--muted);
-      font-size: 13px;
-      text-align: center;
-    }
-
-    @media (max-width: 760px) {
-      .stats { grid-template-columns: repeat(2, 1fr); }
-      nav.links { display: none; }
-      .hero { padding: 64px 0 48px; }
-      .contact-box { padding: 28px; }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kafyer | Precision PCB Manufacturing — 1–32 Layers, HDI, Quick-Turn</title>
+  <meta name="description" content="Precision PCB fabrication from prototype to volume: 1–32 layers, 3/3 mil trace/space, 0.089 mm laser blind vias, ±7% impedance control, ENIG and immersion finishes. Request a quote in 24 hours.">
+  <link rel="canonical" href="https://www.kafyer.com/">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kafyer PCB">
+  <meta property="og:title" content="Kafyer | Precision PCB Manufacturing, 1–32 Layers &amp; HDI">
+  <meta property="og:description" content="High-multilayer, HDI and quick-turn PCB fabrication with AOI, flying probe, X-Ray and TDR inspection. Engineering review and quotation within 24 hours.">
+  <meta property="og:url" content="https://www.kafyer.com/">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231e46ff'/%3E%3Cpath d='M8 8h16v16H8z' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M8 13h16M8 19h16' stroke='%23fff' stroke-width='1.2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.kafyer.com/#organisation",
+        "name": "Kafyer PCB",
+        "url": "https://www.kafyer.com/",
+        "description": "Precision PCB manufacturer supplying high-multilayer, HDI and quick-turn printed circuit boards from prototype to volume production.",
+        "email": "vanceningkou@gmail.com",
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "PCB Manufacturing Capabilities",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "High-Multilayer PCB (1–32 layers)" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "HDI Any-Layer Interconnect PCB" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Impedance-Controlled High-Speed PCB" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Quick-Turn Prototype PCB" } }
+          ]
+        }
+      },
+      { "@type": "WebSite", "@id": "https://www.kafyer.com/#website", "name": "Kafyer PCB", "url": "https://www.kafyer.com/", "publisher": { "@id": "https://www.kafyer.com/#organisation" } }
+    ]
+  }
+  </script>
 </head>
 <body>
 
-  <header>
-    <div class="wrap nav">
-      <div class="logo">
-        <span class="logo-dot"></span>
-        PCB CAPABILITY
-      </div>
-      <nav class="links">
-        <a href="#capability">制程能力</a>
-        <a href="#highlights">工艺亮点</a>
-        <a href="#contact">联系我们</a>
+  <!-- CONTACT CONFIG: replace 8618208976693 with digits only (e.g. 8613800138000) and vanceningkou@gmail.com with the real address -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">K</span> KAFYER PCB</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">MENU</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="capabilities.html">Capabilities</a>
+        <a href="products.html">Products</a>
+        <a href="quality.html">Quality</a>
+        <a href="rfq.html" class="nav-cta">Request a Quote</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <!-- Hero -->
-    <section class="hero">
-      <div class="wrap">
-        <span class="hero-tag">High-Multilayer · HDI · Quick-Turn</span>
-        <h1>精密 <span>PCB 制程能力</span><br>从样品到量产</h1>
-        <p>
-          专注高多层、HDI 与精密线路板制造。支持 1–32 层、盲埋孔、阻抗控制、厚铜与多种表面处理，
-          为全球客户提供稳定的工程支持与快速交付。
-        </p>
-        <div class="hero-actions">
-          <a href="#capability" class="btn btn-primary">查看制程参数</a>
-          <a href="#contact" class="btn btn-ghost">获取报价 / 咨询</a>
+    <section class="section" style="border-top:0;">
+      <div class="wrap grid12" style="align-items:start; gap: clamp(1.5rem, 3vw, 3rem);">
+        <div class="span-6">
+          <p class="eyebrow" style="color:var(--blue);">HIGH-MULTILAYER &middot; HDI &middot; QUICK-TURN</p>
+          <h1 style="font-size:var(--fs-h1); letter-spacing:-0.03em; line-height:1.08; margin:1rem 0 1.25rem;">
+            Precision PCBs,<br>from sample<br>to volume.
+          </h1>
+          <p class="measure" style="font-size:var(--fs-lead); color:var(--ink-2);">
+            1–32 layers, blind and buried vias, controlled impedance, heavy copper and a full range of surface finishes.
+            Engineering review and quotation within 24 hours.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:0.75rem; margin-top:2rem;">
+            <a class="btn btn-blue" href="capabilities.html">View Capabilities</a>
+            <a class="btn btn-outline" href="rfq.html">Send Gerber Files</a>
+          </div>
         </div>
-
-        <div class="stats">
-          <div class="stat">
-            <strong>1–32 层</strong>
-            <span>层数能力</span>
-          </div>
-          <div class="stat">
-            <strong>3/3 mil</strong>
-            <span>最小线宽/线距</span>
-          </div>
-          <div class="stat">
-            <strong>0.089 mm</strong>
-            <span>最小盲孔</span>
-          </div>
-          <div class="stat">
-            <strong>±7%</strong>
-            <span>阻抗公差</span>
+        <div class="span-6">
+          <div class="stage" style="padding:1.25rem 1.25rem 2.25rem;">
+            <svg viewBox="0 0 640 440" role="img" aria-label="Technical cross-section drawing of a 32-layer HDI PCB with dimension lines">
+              <defs>
+                <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <line x1="0" y1="0" x2="0" y2="8" stroke="#111214" stroke-opacity="0.18" stroke-width="1"/>
+                </pattern>
+              </defs>
+              <!-- crop marks -->
+              <g stroke="#111214" stroke-opacity="0.35" stroke-width="1">
+                <path d="M18 30h18M18 30v18M622 30h-18M622 30v18M18 410h18M18 410v-18M622 410h-18M622 410v-18"/>
+              </g>
+              <!-- stacked laminate layers -->
+              <g stroke="#111214" stroke-width="1.2">
+                <rect x="120" y="92" width="400" height="14" fill="#1e46ff"/>
+                <rect x="120" y="110" width="400" height="8" fill="url(#hatch)"/>
+                <rect x="120" y="122" width="400" height="10" fill="#ffffff"/>
+                <rect x="120" y="136" width="400" height="8" fill="url(#hatch)"/>
+                <rect x="120" y="148" width="400" height="10" fill="#ffffff"/>
+                <rect x="120" y="162" width="400" height="8" fill="url(#hatch)"/>
+                <rect x="120" y="174" width="400" height="14" fill="#1e46ff" fill-opacity="0.18"/>
+                <rect x="120" y="192" width="400" height="8" fill="url(#hatch)"/>
+                <rect x="120" y="204" width="400" height="10" fill="#ffffff"/>
+                <rect x="120" y="218" width="400" height="8" fill="url(#hatch)"/>
+                <rect x="120" y="230" width="400" height="10" fill="#ffffff"/>
+                <rect x="120" y="244" width="400" height="8" fill="url(#hatch)"/>
+                <rect x="120" y="256" width="400" height="14" fill="#1e46ff" fill-opacity="0.18"/>
+                <rect x="120" y="274" width="400" height="8" fill="url(#hatch)"/>
+                <rect x="120" y="286" width="400" height="10" fill="#ffffff"/>
+                <rect x="120" y="300" width="400" height="8" fill="url(#hatch)"/>
+                <rect x="120" y="312" width="400" height="14" fill="#1e46ff"/>
+              </g>
+              <!-- laser blind via -->
+              <path d="M270 92 v44" stroke="#1e46ff" stroke-width="4"/>
+              <circle cx="270" cy="92" r="3" fill="#1e46ff"/>
+              <!-- through via -->
+              <path d="M390 92 v234" stroke="#111214" stroke-width="4"/>
+              <circle cx="390" cy="92" r="3" fill="#111214"/>
+              <circle cx="390" cy="326" r="3" fill="#111214"/>
+              <!-- dimension line: thickness -->
+              <g stroke="#1e46ff" stroke-width="1">
+                <path d="M560 92 v234"/>
+                <path d="M552 92h16M552 326h16"/>
+                <path d="M556 98l4-6 4 6M556 320l4 6 4-6" fill="none"/>
+              </g>
+              <text x="576" y="214" font-family="ui-monospace, monospace" font-size="12" fill="#1e46ff" transform="rotate(90 576 214)">0.4 – 6.0 mm</text>
+              <!-- dimension line: blind via -->
+              <g stroke="#111214" stroke-opacity="0.7" stroke-width="1">
+                <path d="M270 62h120"/>
+                <path d="M270 56v12M390 56v12"/>
+              </g>
+              <text x="288" y="52" font-family="ui-monospace, monospace" font-size="11" fill="#5e6166">4+N+4 HDI / 0.089 mm laser via</text>
+              <text x="120" y="368" font-family="ui-monospace, monospace" font-size="11" fill="#5e6166">CROSS-SECTION &middot; 32L ANY-LAYER INTERCONNECT</text>
+              <text x="120" y="386" font-family="ui-monospace, monospace" font-size="11" fill="#5e6166">3/3 MIL TRACE / SPACE &middot; ±7% IMPEDANCE</text>
+            </svg>
+            <span class="stage-cap">FIG. 01 &mdash; LAMINATE STACKUP</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 制程能力表 -->
-    <section id="capability">
+    <section class="data-strip" aria-label="Key manufacturing figures">
+      <div class="wrap grid12" style="gap:0;">
+        <dl class="span-4 data-cell"><dd>1–32<em>L</em></dd><dt>Layer count</dt></dl>
+        <dl class="span-4 data-cell"><dd>3/3<em> mil</em></dd><dt>Min trace / space</dt></dl>
+        <dl class="span-4 data-cell"><dd>0.089<em> mm</em></dd><dt>Min laser blind via</dt></dl>
+      </div>
+      <div class="wrap grid12" style="gap:0; border-top:1px solid var(--hair);">
+        <dl class="span-4 data-cell"><dd>±7<em>%</em></dd><dt>Impedance tolerance</dt></dl>
+        <dl class="span-4 data-cell"><dd>1–4<em> oz</em></dd><dt>Finished copper</dt></dl>
+        <dl class="span-4 data-cell"><dd>24<em> h</em></dd><dt>Engineering review &amp; quote</dt></dl>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head grid12" style="align-items:end;">
+          <div class="span-7">
+            <p class="section-num">01 / WHAT WE MAKE</p>
+            <h2>Built for dense, high-reliability boards</h2>
+            <p class="measure">Standard production specifications and advanced prototype limits are documented openly, so your engineer can check fit before sending Gerbers.</p>
+          </div>
+          <div class="span-5" style="text-align:right;">
+            <a class="btn btn-outline" href="products.html">Product ranges &rarr;</a>
+          </div>
+        </div>
+        <div class="grid12">
+          <article class="span-4 item-card"><span class="num">A / 01</span><h3>High-Multilayer PCB</h3><p>1–16 layers in standard production, up to 32 layers for advanced builds. Controlled lamination registration and dielectric thickness per IPC-6012.</p></article>
+          <article class="span-4 item-card"><span class="num">A / 02</span><h3>HDI Any-Layer Interconnect</h3><p>Laser blind vias down to 0.089 mm, 1-step HDI as standard and 4+N+4 any-layer stacking with stacked or staggered vias.</p></article>
+          <article class="span-4 item-card"><span class="num">A / 03</span><h3>Controlled-Impedance &amp; Quick-Turn</h3><p>Stack-up simulation and TDR verification to ±7%, with heavy copper up to 4 oz and fast prototype turnaround for engineering validation.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background:var(--paper);">
       <div class="wrap">
         <div class="section-head">
-          <h2>核心制程能力</h2>
-          <p>以下为常规量产规格与高阶/样品极限能力对比，具体以工程评估为准。</p>
+          <p class="section-num">02 / CAPABILITY AT A GLANCE</p>
+          <h2>Standard production vs. advanced limits</h2>
+          <p class="measure">All figures below are subject to final engineering review against your Gerber files and stack-up.</p>
         </div>
-
-        <div class="table-wrap">
-          <table>
+        <div class="spec-scroll">
+          <table class="spec-table">
             <thead>
-              <tr>
-                <th>制程维度</th>
-                <th>标准量产规格</th>
-                <th>高阶 / 样品极限能力</th>
-                <th>检验标准 / 备注</th>
-              </tr>
+              <tr><th>Parameter</th><th>Standard production</th><th class="hi">Advanced / prototype</th><th>Inspection / note</th></tr>
             </thead>
             <tbody>
-              <tr>
-                <td>层数</td>
-                <td class="std">1–16 层</td>
-                <td class="high">最高 32 层</td>
-                <td>IPC-6012</td>
-              </tr>
-              <tr>
-                <td>最小线宽 / 线距</td>
-                <td class="std">4/4 mil</td>
-                <td class="high">3/3 mil（0.075 mm）</td>
-                <td>AOI 全检</td>
-              </tr>
-              <tr>
-                <td>最小机械孔径</td>
-                <td class="std">0.20 mm</td>
-                <td class="high">0.15 mm</td>
-                <td>飞针测试</td>
-              </tr>
-              <tr>
-                <td>成品铜厚</td>
-                <td class="std">1–2 oz</td>
-                <td class="high">1–4 oz</td>
-                <td>RoHS</td>
-              </tr>
-              <tr>
-                <td>板厚范围</td>
-                <td class="std">0.6–2.0 mm</td>
-                <td class="high">0.4–6.0 mm</td>
-                <td>按叠层设计</td>
-              </tr>
-              <tr>
-                <td>表面处理</td>
-                <td class="std">HASL / OSP</td>
-                <td class="high">ENIG / 沉银 / 沉锡 / 金手指</td>
-                <td>按客户要求</td>
-              </tr>
-              <tr>
-                <td>阻抗控制</td>
-                <td class="std">±10%</td>
-                <td class="high">±7%</td>
-                <td>TDR 测试</td>
-              </tr>
-              <tr>
-                <td>HDI 盲埋孔</td>
-                <td class="std">1 阶 HDI</td>
-                <td class="high">4+N+4 任意层互联</td>
-                <td>激光钻孔</td>
-              </tr>
+              <tr><td>Layer count</td><td class="std">1–16 layers</td><td class="hi">Up to 32 layers</td><td class="note">IPC-6012</td></tr>
+              <tr><td>Min trace / space</td><td class="std">4/4 mil</td><td class="hi">3/3 mil (0.075 mm)</td><td class="note">100% AOI</td></tr>
+              <tr><td>Min mechanical drill</td><td class="std">0.20 mm</td><td class="hi">0.15 mm</td><td class="note">Flying probe test</td></tr>
+              <tr><td>Finished copper</td><td class="std">1–2 oz</td><td class="hi">1–4 oz</td><td class="note">RoHS</td></tr>
+              <tr><td>Board thickness</td><td class="std">0.6–2.0 mm</td><td class="hi">0.4–6.0 mm</td><td class="note">Per stack-up design</td></tr>
+              <tr><td>Surface finish</td><td class="std">HASL / OSP</td><td class="hi">ENIG / Immersion Ag / Immersion Sn / Gold fingers</td><td class="note">To customer spec</td></tr>
+              <tr><td>Impedance control</td><td class="std">±10%</td><td class="hi">±7%</td><td class="note">TDR test</td></tr>
+              <tr><td>HDI blind / buried vias</td><td class="std">1-step HDI</td><td class="hi">4+N+4 any-layer</td><td class="note">Laser drilling</td></tr>
             </tbody>
           </table>
         </div>
+        <p style="margin-top:1rem;"><a class="btn btn-outline" href="capabilities.html">Full capability specification &rarr;</a></p>
       </div>
     </section>
 
-    <!-- 工艺亮点 -->
-    <section id="highlights">
+    <section class="section">
       <div class="wrap">
         <div class="section-head">
-          <h2>工艺与品控亮点</h2>
-          <p>从工程评审到成品出货，关键节点全流程可追溯。</p>
+          <p class="section-num">03 / PROCESS &amp; QUALITY</p>
+          <h2>Traceable from engineering review to shipment</h2>
         </div>
-
-        <div class="cards">
-          <div class="card">
-            <h3>高多层压合</h3>
-            <p>支持最高 32 层混压结构，严格管控层间对准度与介质厚度均匀性。</p>
-          </div>
-          <div class="card">
-            <h3>HDI 任意层互联</h3>
-            <p>激光盲孔最小 0.089 mm，支持 4+N+4 高密度互连与叠孔/错孔工艺。</p>
-          </div>
-          <div class="card">
-            <h3>精密阻抗控制</h3>
-            <p>阻抗公差可做到 ±7%，配合 TDR 测试与叠层仿真，保障高速信号完整性。</p>
-          </div>
-          <div class="card">
-            <h3>全流程检测</h3>
-            <p>AOI、飞针测试、X-Ray 层偏检测、离子污染测试，覆盖关键质量节点。</p>
-          </div>
+        <div class="grid12">
+          <article class="span-4 item-card"><span class="num">Q / 01</span><h3>High-Multilayer Lamination</h3><p>Up to 32-layer mixed constructions with tight control of layer-to-layer registration and dielectric thickness uniformity.</p></article>
+          <article class="span-4 item-card"><span class="num">Q / 02</span><h3>Precision Impedance</h3><p>±7% tolerance supported by stack-up simulation and TDR measurement for high-speed signal integrity.</p></article>
+          <article class="span-4 item-card"><span class="num">Q / 03</span><h3>Full-Process Inspection</h3><p>AOI, flying probe, X-Ray layer registration and ionic contamination testing across critical quality gates.</p></article>
         </div>
+        <p style="margin-top:1.5rem;"><a class="btn btn-outline" href="quality.html">Quality &amp; inspection &rarr;</a></p>
       </div>
     </section>
 
-    <!-- 联系 -->
-    <section id="contact">
-      <div class="wrap">
-        <div class="contact-box">
-          <div>
-            <h2>有 Gerber / 叠层需求？</h2>
-            <p>发来工程文件或制程要求，我们会在 24 小时内给出评估与报价。</p>
+    <section class="section blue-band">
+      <div class="wrap grid12" style="align-items:center;">
+        <div class="span-8">
+          <p class="eyebrow">04 / REQUEST A QUOTE</p>
+          <h2>Send your Gerber or stack-up.<br>Get an engineering review in 24 hours.</h2>
+          <p class="measure">Share layer count, board size, finish, impedance requirements and quantity. We will confirm feasibility and quotation before production.</p>
+          <div class="blue-actions">
+            <a class="btn btn-on-blue" href="mailto:vanceningkou@gmail.com?subject=PCB%20RFQ%20-%20Gerber%20and%20Stack-up%20Request">Email RFQ</a>
+            <a class="btn btn-on-blue" href="https://wa.me/8618208976693?text=Hello%2C%20I%20would%20like%20a%20PCB%20quote." target="_blank" rel="noopener">WhatsApp</a>
           </div>
-          <div class="hero-actions" style="margin-bottom:0;">
-            <a href="mailto:sales@example.com" class="btn btn-primary">发送邮件咨询</a>
-          </div>
+        </div>
+        <div class="span-4" style="font-family:var(--mono); font-size:var(--fs-small); color:rgba(255,255,255,0.85); border-left:1px solid var(--hair-blue); padding-left:1.5rem;">
+          <p style="margin-bottom:0.6rem;">DIRECT CONTACT</p>
+          <p>Email: <a href="mailto:vanceningkou@gmail.com" style="color:#fff; text-decoration:underline;">vanceningkou@gmail.com</a></p>
+          <p style="margin-top:0.5rem;">WhatsApp: <a href="https://wa.me/8618208976693" style="color:#fff; text-decoration:underline;">+8618208976693</a></p>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
+  <footer class="site-footer">
     <div class="wrap">
-      © 2026 PCB Capability. 纯展示站点 · 参数以实际工程评估为准。
+      <div class="footer-top">
+        <div>
+          <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">K</span> KAFYER PCB</a>
+          <p style="color:var(--ink-2); margin-top:0.6rem; font-size:var(--fs-small);">Precision PCB manufacturing &middot; Prototype to volume</p>
+        </div>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="capabilities.html">Capabilities</a>
+          <a href="products.html">Products</a>
+          <a href="quality.html">Quality</a>
+          <a href="rfq.html">Request a Quote</a>
+          <a href="mailto:vanceningkou@gmail.com">Email</a>
+          <a href="https://wa.me/8618208976693" target="_blank" rel="noopener">WhatsApp</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Kafyer PCB. All specifications subject to engineering evaluation.</span>
+        <span>IPC-6012 &middot; RoHS &middot; AOI &middot; TDR</span>
+      </div>
     </div>
   </footer>
 
+  <a class="wa-float" href="https://wa.me/8618208976693?text=Hello%2C%20I%20would%20like%20a%20PCB%20quote." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.02c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31A8.02 8.02 0 0 1 4.08 11.9c0-4.4 3.57-7.97 7.96-7.97 4.4 0 7.97 3.57 7.97 7.97 0 4.4-3.57 8.12-7.97 8.12zm4.37-5.96c-.24-.12-1.42-.7-1.64-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.1-.1.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.46-.39-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28z"/></svg>
+    WhatsApp
+  </a>
+
+  <script>
+    const toggle = document.querySelector('.menu-toggle');
+    const nav = document.getElementById('site-nav');
+    if (toggle) toggle.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+  </script>
 </body>
 </html>
