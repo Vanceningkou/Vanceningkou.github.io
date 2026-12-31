@@ -407,3 +407,60 @@ window.KAFYER_I18N = {
     ka4_call: "Kafyer can help compare customer-specified brands and alternatives, but final selection remains subject to engineering validation and actual availability."
   }
 };
+
+/* Final positioning: PCB / PCBA only; laminate brands remain a PCB material option. */
+(function () {
+  var d = window.KAFYER_I18N;
+  var zh = {
+    n_cap: "能力", n_brand_sub: "PCB · PCBA",
+    h_eyebrow: "PCB · PCBA / ONE-STOP SOURCING", h_title: "PCB、PCBA<br><em>一站式采购代理</em>",
+    h_lead: "Kafyer 作为独立采购代理，对接经过筛选的 PCB / PCBA 制造资源，提供从工程评审、材料选型、打样到量产交付的一站式服务。",
+    h_tag3: "RF / 高频板", tr_t: "你的项目，我们的责任",
+    tr_d: "从工程文件到成品出货，我们审核制造资源、核对材料与制程、跟进品质与交期，让每一个环节都有明确责任人。",
+    b_title: "两项核心能力，一个责任人", b_lead: "从裸板制造到组装交付，用同一套 RFQ 流程发起。",
+    m_eyebrow: "04 / PCB MATERIALS", m_title: "PCB 材料可选品牌",
+    w_title: "为什么选择 Kafyer？", w_lead: "把资源、材料、品质和交期讲清楚，让每个项目都有可靠的执行路径。",
+    w1_d: "报价写清制造资源、材料与检验范围。", w4_d: "PCB、PCBA 与出货由同一项目接口跟进。",
+    q_title: "全过程品质跟进", cta_title: "一份工程文件，PCB / PCBA 都能询",
+    cta_d: "PCB / PCBA，发来工程文件，24 小时内给你工程反馈与报价。",
+    f_about: "Kafyer 提供 PCB / PCBA 一站式采购代理服务，对接制造资源，负责工程评审、资源匹配、过程跟进与出货检验。",
+    f_col_biz: "能力", f_std: "PCB · PCBA", cph_title: "制程能力",
+    cph_lead: "PCB / PCBA 一站式采购代理：我们按项目匹配制造资源与材料，并对工程、品质与交期负责。",
+    cph_s1_p1: "支持高多层、HDI、铝基板、射频等，由合作工厂制造，Kafyer 负责工程评审、资源匹配、过程跟进与出货检验。",
+    aph_lead: "PCB、PCBA 的选型，最终都要回到实际应用。我们按场景的损耗、散热、可靠性与成本要求匹配工艺。",
+    rph_title: "上传工程文件，获取准确报价", rph_lead: "请选择 Gerber 等工程文件并留下联系方式，再通过邮件或 WhatsApp 发送。我们收到文件后完成工程评审并报价。",
+    rf_form_t: "上传文件与联系方式", rf_form_d: "只需两步：选择工程文件，留下联系方式。无需逐项填写参数。",
+    rf_files: "工程文件（必选）", rf_files_help: "PCB：Gerber / 钻孔文件（建议 ZIP 打包）；PCBA：另附 BOM 与坐标文件。可多选，单个文件建议不超过 50 MB。",
+    rf_note: "当前为静态网页，文件不会自动上传。提交后会打开邮件或 WhatsApp，请在对应应用中添加已选文件后发送。",
+    rf_name: "姓名 / 公司（必填）", rf_email: "回复邮箱（必填）", rf_submit: "通过邮件发送文件", rf_wa_submit: "通过 WhatsApp 发送文件",
+    rf_scope: "PCB · PCBA", rf_c1: "PCB：Gerber、钻孔文件（建议打包）", rf_c2: "PCBA：Gerber、BOM、坐标文件",
+    rf_c4: "如有叠层、阻抗或材料要求，请一并附上", rf_c5: "数量、交期与目的地可写在补充说明中"
+  };
+  var en = {
+    n_cap: "Capabilities", n_brand_sub: "PCB · PCBA",
+    h_eyebrow: "PCB · PCBA / ONE-STOP SOURCING", h_title: "PCB & PCBA<br><em>One Independent Sourcing Partner</em>",
+    h_lead: "Kafyer is an independent sourcing agent coordinating vetted PCB / PCBA manufacturing resources, from engineering review and material selection to prototyping and delivery.",
+    h_tag3: "RF / High Frequency", tr_t: "Your project. Our responsibility.",
+    tr_d: "From engineering files to shipment, we review manufacturing resources, materials and processes, and follow quality and delivery with a clear owner at every stage.",
+    b_title: "Two core capabilities. One point of contact.", b_lead: "Use one RFQ process for bare-board fabrication or complete assembly.",
+    m_eyebrow: "04 / PCB MATERIALS", m_title: "PCB material options",
+    w_title: "Why work with Kafyer?", w_lead: "Clear resources, materials, quality and delivery give every project a reliable execution path.",
+    w1_d: "Quotations identify manufacturing resources, materials and inspection scope.", w4_d: "One project contact manages PCB, PCBA and shipment.",
+    q_title: "Quality managed through every stage", cta_title: "One set of files for PCB / PCBA quotations",
+    cta_d: "Send your engineering files for PCB / PCBA and receive engineering feedback and a quotation within 24 hours.",
+    f_about: "Kafyer provides one-stop PCB / PCBA sourcing, coordinating manufacturing resources, engineering review, production follow-up and pre-shipment inspection.",
+    f_col_biz: "Capabilities", f_std: "PCB · PCBA", cph_title: "Manufacturing Capabilities",
+    cph_lead: "One-stop PCB / PCBA sourcing: we match manufacturing resources and materials to each project and take responsibility for engineering, quality and delivery.",
+    cph_s1_p1: "High-layer-count, HDI, aluminum PCB and RF boards are manufactured by partner factories. Kafyer manages engineering review, resource matching, production follow-up and pre-shipment inspection.",
+    aph_lead: "PCB and PCBA selection always starts with the application. We match processes to loss, thermal, reliability and cost requirements.",
+    rph_title: "Upload engineering files for an accurate quote", rph_lead: "Select your Gerber or other engineering files and leave your contact details, then send them by email or WhatsApp. We review the files and prepare a quotation.",
+    rf_form_t: "Files and contact details", rf_form_d: "Just two steps: select engineering files and leave your contact details. No parameter form required.",
+    rf_files: "Engineering files (required)", rf_files_help: "PCB: Gerber / drill files (ZIP recommended). PCBA: also include BOM and centroid files. Multiple files allowed; under 50 MB each recommended.",
+    rf_note: "This static page does not upload files automatically. Email or WhatsApp will open; please attach the selected files in that app before sending.",
+    rf_name: "Name / Company (required)", rf_email: "Reply email (required)", rf_submit: "Send files by email", rf_wa_submit: "Send files by WhatsApp",
+    rf_scope: "PCB · PCBA", rf_c1: "PCB: Gerber and drill files (ZIP recommended)", rf_c2: "PCBA: Gerber, BOM and centroid files",
+    rf_c4: "Include stack-up, impedance or material requirements if available", rf_c5: "Add quantity, target date and destination in the notes"
+  };
+  Object.keys(zh).forEach(function (k) { d.zh[k] = zh[k]; });
+  Object.keys(en).forEach(function (k) { d.en[k] = en[k]; });
+})();

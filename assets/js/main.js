@@ -3,18 +3,18 @@
   var dict = window.KAFYER_I18N || { zh: {}, en: {} };
   var titles = {
     zh: {
-      "index.html": "Kafyer | PCB · PCBA · 覆铜板一站式采购代理",
-      "capabilities.html": "业务与制程能力 | Kafyer PCB · PCBA · 覆铜板采购代理",
-      "applications.html": "应用场景 | Kafyer PCB · PCBA · 覆铜板采购代理",
-      "knowledge.html": "PCB / PCBA / 覆铜板技术科普 | Kafyer",
-      "rfq.html": "获取报价 | Kafyer PCB · PCBA · 覆铜板采购代理"
+      "index.html": "Kafyer | PCB · PCBA 一站式采购代理",
+      "capabilities.html": "制程能力 | Kafyer PCB · PCBA 采购代理",
+      "applications.html": "应用场景 | Kafyer PCB · PCBA 采购代理",
+      "knowledge.html": "PCB / PCBA 技术科普 | Kafyer",
+      "rfq.html": "获取报价 | Kafyer PCB · PCBA 采购代理"
     },
     en: {
-      "index.html": "Kafyer | Independent PCB, PCBA & Laminate Sourcing Agent",
-      "capabilities.html": "Business & Capabilities | Kafyer PCB · PCBA · CCL",
-      "applications.html": "Applications | Kafyer PCB · PCBA · CCL",
-      "knowledge.html": "PCB / PCBA / CCL Technical Knowledge | Kafyer",
-      "rfq.html": "Request a Quote | Kafyer PCB · PCBA · CCL"
+      "index.html": "Kafyer | Independent PCB & PCBA Sourcing Partner",
+      "capabilities.html": "Capabilities | Kafyer PCB · PCBA",
+      "applications.html": "Applications | Kafyer PCB · PCBA",
+      "knowledge.html": "PCB / PCBA Technical Knowledge | Kafyer",
+      "rfq.html": "Request a Quote | Kafyer PCB · PCBA"
     }
   };
 
@@ -78,54 +78,62 @@
     }
   }
 
-  var typeInput = document.getElementById("rfq-type");
-  var typeTabs = document.querySelectorAll(".type-tabs button");
-  for (var t = 0; t < typeTabs.length; t++) {
-    typeTabs[t].addEventListener("click", function () {
-      if (typeInput) typeInput.value = this.getAttribute("data-type");
-      for (var i = 0; i < typeTabs.length; i++) typeTabs[i].classList.remove("active");
-      this.classList.add("active");
-    });
-  }
-
   var form = document.getElementById("rfq-form");
+  var fileInput = document.getElementById("rfq-files");
+  var fileList = document.getElementById("rfq-file-list");
+  function selectedNames() {
+    return fileInput && fileInput.files ? Array.prototype.map.call(fileInput.files, function (f) { return f.name; }) : [];
+  }
+  function renderFiles() {
+    if (!fileList) return;
+    fileList.textContent = selectedNames().join(" · ");
+  }
+  if (fileInput) fileInput.addEventListener("change", renderFiles);
   if (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      if (!fileInput || !fileInput.files.length) {
+        fileInput.setCustomValidity(document.documentElement.lang === "en" ? "Please select engineering files first." : "请先选择工程文件。");
+        fileInput.reportValidity();
+        return;
+      }
+      fileInput.setCustomValidity("");
       var f = new FormData(form);
       var en = document.documentElement.lang === "en";
-      var type = f.get("type") || "PCB";
       var lines = en ? [
-        "Kafyer RFQ - " + type, "",
+        "Kafyer RFQ - PCB / PCBA", "",
         "Name / Company: " + (f.get("name") || ""),
         "Reply email: " + (f.get("email") || ""),
-        "Business line: " + type,
-        "Layer count / specification: " + (f.get("layers") || ""),
-        "Quantity / area: " + (f.get("qty") || ""),
-        "Material brand / grade: " + (f.get("material") || ""),
-        "Surface finish / copper: " + (f.get("finish") || ""),
-        "Impedance / frequency: " + (f.get("impedance") || ""),
-        "Target date: " + (f.get("date") || ""),
-        "Project notes: " + (f.get("notes") || ""),
-        "", "Gerber / BOM / laminate specification files will be sent separately."
+        "Files to attach: " + selectedNames().join(", "),
+        "Notes: " + (f.get("notes") || ""), "",
+        "Engineering files are attached separately."
       ] : [
-        "Kafyer 询价 - " + type, "",
+        "Kafyer 询价 - PCB / PCBA", "",
         "姓名 / 公司：" + (f.get("name") || ""),
         "回复邮箱：" + (f.get("email") || ""),
-        "业务类型：" + type,
-        "层数 / 规格：" + (f.get("layers") || ""),
-        "数量 / 面积：" + (f.get("qty") || ""),
-        "材料品牌 / 型号：" + (f.get("material") || ""),
-        "表面处理 / 铜厚：" + (f.get("finish") || ""),
-        "阻抗 / 频段：" + (f.get("impedance") || ""),
-        "目标交期：" + (f.get("date") || ""),
-        "项目说明：" + (f.get("notes") || ""),
-        "", "Gerber / BOM / 覆铜板规格文件将另行发送。"
+        "待附加文件：" + selectedNames().join("、"),
+        "补充说明：" + (f.get("notes") || ""), "",
+        "工程文件将另行附加发送。"
       ];
-      var subject = en ? "Kafyer RFQ - " + type + " - " + (f.get("name") || "New inquiry")
-                       : "Kafyer 询价 - " + type + " - " + (f.get("name") || "新询盘");
+      var subject = en ? "Kafyer RFQ - PCB / PCBA - " + (f.get("name") || "New inquiry")
+                       : "Kafyer 询价 - PCB / PCBA - " + (f.get("name") || "新询盘");
       window.location.href = "mailto:vanceningkou@gmail.com?subject=" +
         encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
+    });
+    var waButton = document.getElementById("rfq-whatsapp");
+    if (waButton) waButton.addEventListener("click", function () {
+      if (!fileInput || !fileInput.files.length) {
+        fileInput.setCustomValidity(document.documentElement.lang === "en" ? "Please select engineering files first." : "请先选择工程文件。");
+        fileInput.reportValidity();
+        return;
+      }
+      fileInput.setCustomValidity("");
+      var f = new FormData(form);
+      var en = document.documentElement.lang === "en";
+      var text = en
+        ? "Hello Kafyer, I would like a PCB / PCBA quote.\nName / Company: " + (f.get("name") || "") + "\nEmail: " + (f.get("email") || "") + "\nFiles to attach: " + selectedNames().join(", ") + "\nNotes: " + (f.get("notes") || "")
+        : "你好，我想咨询 PCB / PCBA 报价。\n姓名 / 公司：" + (f.get("name") || "") + "\n邮箱：" + (f.get("email") || "") + "\n待附加文件：" + selectedNames().join("、") + "\n补充说明：" + (f.get("notes") || "");
+      window.open("https://wa.me/8618208976693?text=" + encodeURIComponent(text), "_blank", "noopener");
     });
   }
 })();
